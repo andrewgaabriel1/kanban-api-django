@@ -1,0 +1,132 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f5f7;
+    padding: 30px;
+    color: #333;
+}
+
+header {
+    margin-bottom: 30px;
+}
+
+header h1 {
+    margin-bottom: 10px;
+    font-size: 28px;
+}
+
+header p {
+    color: #666;
+}
+
+main {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.coluna {
+    background-color: #e5e7eb;
+    padding: 20px;
+    border-radius: 10px;
+    flex: 1;
+    min-height: 300px;
+}
+
+.coluna h2 {
+    margin-bottom: 20px;
+    font-size: 18px;
+}
+
+.lista-tarefas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tarefa {
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+    overflow-wrap: anywhere;
+}
+
+.tarefa h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.tarefa p {
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #666;
+}
+
+.tarefa p:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+    main {
+        flex-direction: column;
+    }
+
+    .coluna {
+        width: 100%;
+    }
+}
+
+
+.formulario {
+    background-color: #ffffff;
+    padding: 20px;
+    margin-bottom: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+.formulario h2 {
+    margin-bottom: 15px;
+}
+
+#form-tarefa {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 500px;
+}
+
+#form-tarefa input,
+#form-tarefa textarea,
+#form-tarefa select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+#form-tarefa textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+#form-tarefa button {
+    padding: 12px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#form-tarefa button:hover {
+    background-color: #1d4ed8;
+}

@@ -1,0 +1,349 @@
+{
+  "info": {
+    "name": "API Kanban - Tarefas",
+    "description": "Coleção de testes da API de quadro de tarefas. Ajuste a variável base_url e o id conforme necessário. Ajuste 'prazo' para uma data futura ao criar.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Listar tarefas (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/tarefas/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "tarefas"
+          ]
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "Filtrar por status (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/tarefas/?status=fazendo",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "tarefas"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "fazendo"
+            }
+          ]
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "Filtrar por prioridade (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/tarefas/?prioridade=alta",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "tarefas"
+          ],
+          "query": [
+            {
+              "key": "prioridade",
+              "value": "alta"
+            }
+          ]
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "Filtrar por responsável (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/tarefas/?responsavel=Ana",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "tarefas"
+          ],
+          "query": [
+            {
+              "key": "responsavel",
+              "value": "Ana"
+            }
+          ]
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "Criar tarefa (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/tarefas/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "tarefas"
+          ]
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"Montar o quadro\",\n  \"descricao\": \"Criar as colunas e cards\",\n  \"responsavel\": \"Ana\",\n  \"prioridade\": \"alta\",\n  \"status\": \"a_fazer\",\n  \"prazo\": \"2026-12-31\",\n  \"ordem\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Detalhar tarefa (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/tarefas/1/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "tarefas",
+            "1"
+          ]
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "Substituir tarefa - PUT (200)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/tarefas/1/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "tarefas",
+            "1"
+          ]
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"Montar o quadro Kanban\",\n  \"descricao\": \"Criar as colunas e cards\",\n  \"responsavel\": \"Ana\",\n  \"prioridade\": \"media\",\n  \"status\": \"a_fazer\",\n  \"prazo\": \"2026-12-31\",\n  \"ordem\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Alterar parcialmente - PATCH (200)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/tarefas/1/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "tarefas",
+            "1"
+          ]
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prioridade\": \"baixa\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Mover para próxima coluna (200 ou 400)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/tarefas/1/mover/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "tarefas",
+            "1",
+            "mover"
+          ]
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "Resumo por status (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/tarefas/resumo/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "tarefas",
+            "resumo"
+          ]
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "Remover tarefa (204)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/tarefas/1/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "tarefas",
+            "1"
+          ]
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "Erro 400 - título curto e prazo no passado",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/tarefas/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "tarefas"
+          ]
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"ab\",\n  \"responsavel\": \"Ana\",\n  \"prazo\": \"2020-01-01\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Erro 404 - id inexistente",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/tarefas/9999/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "tarefas",
+            "9999"
+          ]
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "Erro 405 - DELETE na coleção",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/tarefas/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "tarefas"
+          ]
+        },
+        "description": ""
+      }
+    }
+  ]
+}
