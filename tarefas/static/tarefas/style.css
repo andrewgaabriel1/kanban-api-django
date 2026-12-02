@@ -130,3 +130,16 @@ main {
 #form-tarefa button:hover {
     background-color: #1d4ed8;
 }
+
+.tarefa[draggable="true"] {
+    cursor: grab;
+}
+
+.tarefa.arrastando {
+    opacity: 0.5;
+}
+
+.coluna.arrastando-sobre {
+    background-color: #dbeafe;
+    outline: 2px dashed #2563eb;
+}
