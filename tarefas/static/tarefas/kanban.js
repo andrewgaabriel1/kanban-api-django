@@ -90,6 +90,18 @@ function criarCartao(tarefa) {
     cartao.appendChild(prioridade);
     cartao.appendChild(prazo);
 
+    cartao.draggable = true;
+
+    cartao.addEventListener("dragstart", (evento) => {
+        evento.dataTransfer.setData("text/plain", String(tarefa.id));
+        evento.dataTransfer.effectAllowed = "move";
+        cartao.classList.add("arrastando");
+    });
+
+    cartao.addEventListener("dragend", () => {
+        cartao.classList.remove("arrastando");
+    });
+
     // Abre a edição ao clicar no cartão
     cartao.addEventListener("click", (evento) => {
         abrirFormularioEdicao(tarefa);
@@ -328,6 +340,62 @@ async function excluirTarefa(id) {
         alert("Não foi possível excluir a tarefa.");
     }
 }
+
+const STATUS_POR_COLUNA = {
+    "a-fazer": "a_fazer",
+    "em-andamento": "fazendo",
+    "concluido": "feito"
+};
+
+async function moverTarefaParaStatus(id, novoStatus) {
+    try {
+        const resposta = await fetch(`${API_URL}${id}/`, {
+            method: "PATCH",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": obterCSRFToken()
+            },
+            body: JSON.stringify({ status: novoStatus })
+        });
+
+        if (!resposta.ok) {
+            throw new Error(`Erro HTTP: ${resposta.status}`);
+        }
+    } catch (erro) {
+        console.error("Erro ao mover tarefa:", erro);
+        alert("Não foi possível mover a tarefa.");
+    }
+
+    await carregarTarefas();
+}
+
+[colunaAFazer, colunaEmAndamento, colunaConcluido].forEach((lista) => {
+    const coluna = lista.closest(".coluna");
+
+    lista.addEventListener("dragover", (evento) => {
+        evento.preventDefault();
+        evento.dataTransfer.dropEffect = "move";
+        coluna.classList.add("arrastando-sobre");
+    });
+
+    lista.addEventListener("dragleave", (evento) => {
+        if (!coluna.contains(evento.relatedTarget)) {
+            coluna.classList.remove("arrastando-sobre");
+        }
+    });
+
+    lista.addEventListener("drop", (evento) => {
+        evento.preventDefault();
+        coluna.classList.remove("arrastando-sobre");
+
+        const id = evento.dataTransfer.getData("text/plain");
+        const novoStatus = STATUS_POR_COLUNA[lista.id];
+
+        if (id && novoStatus) {
+            moverTarefaParaStatus(id, novoStatus);
+        }
+    });
+});
 
 // ========================================
 // 11. CARREGAR TAREFAS AO ABRIR A PÁGINA
