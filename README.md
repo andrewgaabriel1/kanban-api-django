@@ -178,9 +178,9 @@ python manage.py test
 - **LinkedIn:** [www.linkedin.com/in/edson-dn-filho]
 
 
-**Caio 
+**Caio Breno dos Santos Silva
 - Instagram: [Adicionar perfil]
-- GitHub: [Adicionar perfil]
+- GitHub: https://github.com/Miaguinha
 - LinkedIn: [Adicionar perfil]
 
 **Douglas 
