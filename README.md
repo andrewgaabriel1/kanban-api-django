@@ -193,6 +193,11 @@ python manage.py test
 - GitHub: [Adicionar perfil]
 - LinkedIn: [Adicionar perfil]
 
+**Andrew Gabriel Bastos Costa Vieira**
+- Instagram: [Adicionar perfil]
+- GitHub: https://github.com/Miaguinha
+- LinkedIn: [Adicionar perfil]
+
 ---
 
 Projeto desenvolvido como atividade colaborativa de desenvolvimento de API REST.
