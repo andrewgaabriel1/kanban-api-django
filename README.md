@@ -178,12 +178,12 @@ python manage.py test
 - **LinkedIn:** [www.linkedin.com/in/edson-dn-filho]
 
 
-**Caio Breno dos Santos Silva
-- Instagram: [Adicionar perfil]
-- GitHub: https://github.com/Miaguinha
-- LinkedIn: [Adicionar perfil]
+**Caio Breno dos Santos Silva**
+- Instagram: [@douglas_stsv](https://www.instagram.com/douglas_stsv/)
+- GitHub: [DouglasS-Silva](https://github.com/DouglasS-Silva)
+- LinkedIn: [https://www.linkedin.com/in/douglas-silva-dss/]
 
-**Douglas 
+**Douglas dos Santos Silva**
 - Instagram: [Adicionar perfil]
 - GitHub: [Adicionar perfil]
 - LinkedIn: [Adicionar perfil]
