@@ -179,14 +179,14 @@ python manage.py test
 
 
 **Caio Breno dos Santos Silva**
-- Instagram: [@douglas_stsv](https://www.instagram.com/douglas_stsv/)
-- GitHub: [DouglasS-Silva](https://github.com/DouglasS-Silva)
-- LinkedIn: [https://www.linkedin.com/in/douglas-silva-dss/]
+- Instagram: [Adicionar perfil]
+- GitHub: https://github.com/Miaguinha
+- LinkedIn: [Adicionar perfil]
 
 **Douglas dos Santos Silva**
-- Instagram: [Adicionar perfil]
-- GitHub: [Adicionar perfil]
-- LinkedIn: [Adicionar perfil]
+- Instagram: [@douglas_stsv](https://www.instagram.com/douglas_stsv/)
+- GitHub: [DouglasS-Silva](https://github.com/DouglasS-Silva)
+- LinkedIn: [Douglas dos Santos Silva](https://www.linkedin.com/in/douglas-silva-dss/)
 
 **Miguel
 - Instagram: [Adicionar perfil]
