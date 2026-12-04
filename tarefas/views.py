@@ -1,7 +1,9 @@
 from django.shortcuts import render
 from rest_framework import status, viewsets
 from rest_framework.decorators import action, api_view
+from rest_framework.filters import OrderingFilter
 from rest_framework.response import Response
+
 
 from .models import Tarefa
 from .serializers import TarefaSerializer
@@ -10,6 +12,9 @@ from .serializers import TarefaSerializer
 class TarefaViewSet(viewsets.ModelViewSet):
     queryset = Tarefa.objects.all()
     serializer_class = TarefaSerializer
+    filter_backends = [OrderingFilter]
+    ordering_fields = ["prazo", "prioridade", "status", "id"]
+    ordering = ["prazo"]
 
     def get_queryset(self):
         queryset = super().get_queryset()
